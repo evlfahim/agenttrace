@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { openStore, listRuns, buildTimeline, rollupRun, listReplays, replayStep, getStep, getRun, listSteps } from "@agenttrace/core";
 import { runDemo, demoSummary } from "./demo.ts";
-import type { DB } from "@agenttrace/core";
 
 export interface CliIO {
   out: (s: string) => void;
@@ -133,7 +132,6 @@ export async function runCli(argv: string[], io: CliIO = defaultIO): Promise<num
 }
 
 import { realpathSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 const isMain = (() => {
   const argv1 = process.argv[1];
   if (!argv1) return false;

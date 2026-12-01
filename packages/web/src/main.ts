@@ -103,7 +103,6 @@ function renderReplay(r: Replay): string {
 }
 
 async function doReplay(stepId: string) {
-  const main = root.querySelector<HTMLElement>("#main")!;
   const input = prompt("Modified input (JSON):", "{}");
   if (input == null) return;
   let modifiedInput: Record<string, unknown>;

@@ -39,6 +39,12 @@ describe("web server", () => {
     expect(replay.step_id).toBe(stepId);
     expect(replay.status).toBe("completed");
   });
+  it("404s unknown /api path", async () => {
+    const res = await fetch(`${base}/api/nope`);
+    expect(res.status).toBe(404);
+    const body = await res.json();
+    expect(body.error).toBeDefined();
+  });
   it("404s unknown run", async () => {
     const res = await fetch(`${base}/api/runs/nope`);
     expect(res.status).toBe(404);

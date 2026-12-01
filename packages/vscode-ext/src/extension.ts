@@ -1,8 +1,6 @@
 import * as vscode from "vscode";
 import { listRunSummaries, getTimelineViewModel, renderWebviewHtml } from "./timeline-view.ts";
 
-const DB_PATH_KEY = "agenttrace.dbPath";
-
 export function getDbPath(): string {
   const configured = vscode.workspace.getConfiguration("agenttrace").get<string>("dbPath");
   if (configured) return configured;
@@ -29,7 +27,7 @@ function webviewHtml(summaries: ReturnType<typeof listRunSummaries>, selectedId:
   ).replace("default-src 'none';", "default-src 'none'; script-src 'unsafe-inline';");
 }
 
-async function showTimeline(context: vscode.ExtensionContext): Promise<void> {
+async function showTimeline(_context: vscode.ExtensionContext): Promise<void> {
   const panel = vscode.window.createWebviewPanel(
     "agenttraceTimeline",
     "AgentTrace",

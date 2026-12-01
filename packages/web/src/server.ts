@@ -51,7 +51,6 @@ export function createServer(opts: WebServerOptions = {}): http.Server {
       }
       const replayMatch = path.match(/^\/api\/runs\/([^/]+)\/replay$/);
       if (replayMatch && req.method === "POST") {
-        const runId = decodeURIComponent(replayMatch[1]);
         const body = JSON.parse((await readBody(req)) || "{}");
         const stepId = String(body.stepId ?? "");
         const modifiedInput = (body.modifiedInput ?? {}) as Record<string, unknown>;
@@ -59,6 +58,8 @@ export function createServer(opts: WebServerOptions = {}): http.Server {
         const replay = await replayStep(db, stepId, modifiedInput, async (input) => ({ ...input, replayed: true }));
         return sendJson(res, 200, replay);
       }
+
+      if (path.startsWith("/api/")) return sendJson(res, 404, { error: "not found" });
 
       // static files
       const rel = path === "/" ? "/index.html" : path;

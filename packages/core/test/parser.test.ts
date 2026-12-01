@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { openStore, listRuns, listSteps, listSpans, listFileChanges, listTestResults, listCostEntries } from "../src/store.ts";
+import { openStore, listRuns, listCostEntries } from "../src/store.ts";
 import { parseJsonl, importJsonl } from "../src/parser.ts";
 
 describe("parseJsonl", () => {

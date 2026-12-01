@@ -22,7 +22,6 @@ function asObj(v: unknown): Record<string, unknown> {
 }
 function asStr(v: unknown, fallback = ""): string { return typeof v === "string" ? v : fallback; }
 function asNum(v: unknown, fallback = 0): number { return typeof v === "number" && Number.isFinite(v) ? v : fallback; }
-function asBool(v: unknown): boolean { return v === true; }
 
 function mapSpanKind(t: unknown): SpanKind {
   const s = asStr(t).toLowerCase();

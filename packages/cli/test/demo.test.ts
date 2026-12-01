@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openStore, buildTimeline, rollupRun, listSteps } from "@agenttrace/core";
+import { openStore, buildTimeline, rollupRun } from "@agenttrace/core";
 import { runDemo, demoSummary, buildDemoTrace } from "../src/demo.ts";
 import { runCli } from "../src/cli.ts";
 
