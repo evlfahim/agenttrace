@@ -26,9 +26,14 @@ npm run build --workspace @agenttrace/core
 npx tsx packages/cli/src/cli.ts runs --db ./trace.db
 npx tsx packages/cli/src/cli.ts show <run-id> --db ./trace.db
 npx tsx packages/cli/src/cli.ts replay <step-id> --db ./trace.db --input '{"prompt":"new"}'
+npx tsx packages/cli/src/cli.ts demo --db ./trace.db
 ```
 
-Commands: `runs` (list), `show <run-id>` (timeline + rollup + replays), `replay <step-id>` (re-run a step with `--input` JSON, prints diff).
+Commands: `runs` (list), `show <run-id>` (timeline + rollup + replays), `replay <step-id>` (re-run a step with `--input` JSON, prints diff), `demo` (write a demo agent trace end-to-end and print a summary).
+
+### Demo agent
+
+`agenttrace demo --db ./trace.db` writes a realistic trace (prompt -> edit -> test -> summarize) into the store and prints the run id, step count, tokens, cost and latency. The same trace is then visible in `agenttrace show <run-id>` and in the web UI.
 
 ## Status
-Step 7: local web UI (run list, timeline, detail panel, replay view) on the core store. Core (schema, parser, timeline, rollup, replay) is implemented and tested.
+Step 9: demo agent (`agenttrace demo`) writes a trace end-to-end; verified via CLI and web UI. Core (schema, parser, timeline, rollup, replay) is implemented and tested.

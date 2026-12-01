@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { openStore, listRuns, buildTimeline, rollupRun, listReplays, replayStep, getStep } from "@agenttrace/core";
+import { runDemo, demoSummary } from "./demo";
 import type { DB } from "@agenttrace/core";
 
 export interface CliIO {
@@ -32,8 +33,18 @@ export async function runCli(argv: string[], io: CliIO = defaultIO): Promise<num
   const db = openStore(dbPath(rest));
   try {
     if (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") {
-      io.out("Usage: agenttrace <command> [options]\n\nCommands:\n  runs                 List all runs\n  show <run-id>        Show timeline, rollup and replays for a run\n  replay <step-id>     Replay a step (--input '<json>')\n\nOptions:\n  --db <path>          SQLite path (default: $AGENTTRACE_DB or :memory:)");
+      io.out("Usage: agenttrace <command> [options]\n\nCommands:\n  runs                 List all runs\n  show <run-id>        Show timeline, rollup and replays for a run\n  replay <step-id>     Replay a step (--input '<json>')\n  demo                 Write a demo agent trace end-to-end\n\nOptions:\n  --db <path>          SQLite path (default: $AGENTTRACE_DB or :memory:)");
       return cmd ? 0 : 1;
+    }
+
+    if (cmd === "demo") {
+      const runId = runDemo(db);
+      const summary = demoSummary(db, runId);
+      io.out(`Demo run ${runId}`);
+      if (summary) {
+        io.out(`  steps: ${summary.steps}  tokens: ${summary.tokensTotal}  cost: ${fmtCost(summary.costUsd)}  latency: ${fmtMs(summary.latencyMs)}`);
+      }
+      return 0;
     }
 
     if (cmd === "runs") {
