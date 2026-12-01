@@ -1,0 +1,2 @@
+- 2026-12-01 09:54 Step 1 done: Set up npm workspace with 4 packages (core, cli, web, vscode-ext), TypeScript base config, vitest. Verified failing-then-passing smoke test in core (broke greet(), saw failure, restored, passed). All 4 packages typecheck and pass tests. Added README.md.
+- 2026-12-01 10:00 Step 2 done: trace schema (runs, steps, spans, file_changes, test_results, cost_entries) + SQLite migration in @agenttrace/core (types.ts, schema.ts, store.ts). better-sqlite3 added. 4 new tests pass; typecheck clean.

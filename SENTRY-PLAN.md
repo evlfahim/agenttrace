@@ -28,7 +28,7 @@ VS Code extension: core logic lives in a framework-agnostic @agenttrace/core pac
 
 ## Steps
 - [x] 1. Set up pnpm/npm workspace (core, cli, web, vscode-ext) with TypeScript, vitest and a failing-then-passing smoke test
-- [ ] 2. Define the trace schema (runs, steps, spans, files, tests, costs) and SQLite migration in core
+- [x] 2. Define the trace schema (runs, steps, spans, files, tests, costs) and SQLite migration in core
 - [ ] 3. Implement the trace parser for generic JSONL and Claude Code/Codex-style logs into the store
 - [ ] 4. Build the causal timeline builder (topological order, parent/child spans, file/test links) with unit tests
 - [ ] 5. Add cost/token/latency rollup per run and per step with tests
