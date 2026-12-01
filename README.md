@@ -13,6 +13,11 @@ Local-first, replayable timeline for AI coding agent runs.
 - `npm test` — run all workspace tests
 - `npm run typecheck` — typecheck all packages
 - `npm run build` — build packages
+- `npm run lint` — ESLint across the workspace
+
+## CI
+
+`.github/workflows/ci.yml` runs on push/PR: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` on Node 22.
 
 ## Web UI
 - `npm run dev --workspace @agenttrace/web` — Vite dev server (frontend only)
@@ -44,5 +49,15 @@ Commands: `runs` (list), `show <run-id>` (timeline + rollup + replays), `replay 
 
 Configuration: `agenttrace.dbPath` (string). The extension is a packaging step, not a rewrite — all logic lives in `@agenttrace/core`.
 
+## Plugin wrapping notes
+
+The VS Code extension is a thin shell over `@agenttrace/core` — all logic (SQLite store, trace parser, timeline builder, rollup, replay engine) lives in the framework-agnostic core package. The extension only:
+
+- resolves the DB path (`agenttrace.dbPath` config → `AGENTTRACE_DB` env → `agenttrace.db`),
+- registers commands (`AgentTrace: Show Timeline`, `AgentTrace: Refresh`),
+- renders the timeline in a webview via pure view-model helpers (`timeline-view.ts`).
+
+To ship the plugin: `npm run build --workspace @agenttrace/core`, then package `packages/vscode-ext` with `vsce package`. The same core powers the CLI and web UI, so the plugin is a packaging step, not a rewrite.
+
 ## Status
-Step 10: VS Code extension skeleton (package.json, webview, command palette) calling @agenttrace/core.
+Step 11: CI workflow (lint, typecheck, tests, build) and README run instructions + plugin-wrapping notes.

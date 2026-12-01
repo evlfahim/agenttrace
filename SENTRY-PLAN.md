@@ -37,4 +37,4 @@ VS Code extension: core logic lives in a framework-agnostic @agenttrace/core pac
 - [x] 8. Add the CLI (agenttrace runs, agenttrace show <id>, agenttrace replay <step>) with tests
 - [x] 9. Add a demo agent that writes a trace end-to-end and verify the timeline renders
 - [x] 10. Write the VS Code extension skeleton (package.json, webview, command palette) calling @agenttrace/core
-- [ ] 11. Add CI workflow (lint, typecheck, tests) and a README with run instructions and plugin-wrapping notes
+- [x] 11. Add CI workflow (lint, typecheck, tests) and a README with run instructions and plugin-wrapping notes

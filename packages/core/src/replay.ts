@@ -65,7 +65,7 @@ export async function replayStep(
   if (!step) throw new Error(`step not found: ${stepId}`);
   const id = opts.id ?? randomUUID();
   const createdAt = opts.createdAt ?? new Date().toISOString();
-  let replayed: Record<string, unknown> = {};
+  let replayed: Record<string, unknown>;
   let status: "completed" | "failed" = "completed";
   let error: string | null = null;
   try {
