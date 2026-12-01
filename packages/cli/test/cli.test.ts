@@ -70,6 +70,15 @@ describe("cli", () => {
     expect(err.join("\n")).toContain("step not found");
   });
 
+  it("replay with a run id prints a helpful hint", async () => {
+    const { io, err } = capture();
+    const code = await runCli(["node", "agenttrace", "replay", "run_1", "--db", dbPath], io);
+    expect(code).toBe(1);
+    const text = err.join("\n");
+    expect(text).toContain("run id");
+    expect(text).toContain("step_1");
+  });
+
   it("replay rejects invalid JSON input", async () => {
     const { io, err } = capture();
     const code = await runCli(["node", "agenttrace", "replay", "step_1", "--db", dbPath, "--input", "notjson"], io);

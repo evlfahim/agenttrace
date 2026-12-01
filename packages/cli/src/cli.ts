@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { openStore, listRuns, buildTimeline, rollupRun, listReplays, replayStep, getStep } from "@agenttrace/core";
+import { openStore, listRuns, buildTimeline, rollupRun, listReplays, replayStep, getStep, getRun, listSteps } from "@agenttrace/core";
 import { runDemo, demoSummary } from "./demo.ts";
 import type { DB } from "@agenttrace/core";
 
@@ -98,7 +98,18 @@ export async function runCli(argv: string[], io: CliIO = defaultIO): Promise<num
       }
       const values = { input: inputJson };
       const step = getStep(db, stepId);
-      if (!step) { io.err(`error: step not found: ${stepId}`); return 1; }
+      if (!step) {
+        const run = getRun(db, stepId);
+        if (run) {
+          const steps = listSteps(db, run.id);
+          io.err(`error: '${stepId}' is a run id, not a step id.`);
+          io.err(`Run ${run.id} has steps: ${steps.map((s) => s.id).join(", ") || "(none)"}`);
+          io.err(`Try: agenttrace replay <step-id> --db <path>`);
+          return 1;
+        }
+        io.err(`error: step not found: ${stepId}`);
+        return 1;
+      }
       let modifiedInput: Record<string, unknown> = { ...step.input };
       if (values.input) {
         try { modifiedInput = JSON.parse(values.input); } catch { io.err("error: --input must be valid JSON"); return 1; }

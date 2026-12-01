@@ -39,6 +39,6 @@ VS Code extension: core logic lives in a framework-agnostic @agenttrace/core pac
 - [x] 10. Write the VS Code extension skeleton (package.json, webview, command palette) calling @agenttrace/core
 - [x] 11. Add CI workflow (lint, typecheck, tests) and a README with run instructions and plugin-wrapping notes
 - [x] 12. Add .js extensions to relative imports in core/cli/web/vscode-ext (or enable NodeNext resolution) so `npm start` and the `agenttrace` bin work without tsx
-- [ ] 13. Make `agenttrace replay` accept a run id or print a helpful hint when given a run id instead of a step id
+- [x] 13. Make `agenttrace replay` accept a run id or print a helpful hint when given a run id instead of a step id
 - [ ] 14. Fix vscode-ext packaging: point main at a built JS output and add a build step before vsce package
 - [ ] 15. Return 404 for unknown /api paths instead of the SPA index.html fallback and clean up the 11 lint warnings
