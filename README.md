@@ -35,5 +35,14 @@ Commands: `runs` (list), `show <run-id>` (timeline + rollup + replays), `replay 
 
 `agenttrace demo --db ./trace.db` writes a realistic trace (prompt -> edit -> test -> summarize) into the store and prints the run id, step count, tokens, cost and latency. The same trace is then visible in `agenttrace show <run-id>` and in the web UI.
 
+## VS Code extension
+
+`packages/vscode-ext` is a thin shell over `@agenttrace/core`. It contributes two commands to the command palette:
+
+- **AgentTrace: Show Timeline** — opens a webview panel listing all runs (from the configured `agenttrace.dbPath`, or `AGENTTRACE_DB`, or `agenttrace.db`) and renders the selected run's timeline (steps, spans, file changes, test results, cost entries, rollup stats, replay history). Clicking a run in the list re-renders the timeline.
+- **AgentTrace: Refresh** — refreshes the timeline panel.
+
+Configuration: `agenttrace.dbPath` (string). The extension is a packaging step, not a rewrite — all logic lives in `@agenttrace/core`.
+
 ## Status
-Step 9: demo agent (`agenttrace demo`) writes a trace end-to-end; verified via CLI and web UI. Core (schema, parser, timeline, rollup, replay) is implemented and tested.
+Step 10: VS Code extension skeleton (package.json, webview, command palette) calling @agenttrace/core.

@@ -4,16 +4,43 @@
   "displayName": "AgentTrace",
   "description": "Local-first replayable timeline for AI coding agent runs",
   "publisher": "agenttrace",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Visualization"
   ],
   "activationEvents": [
-    "onCommand:agenttrace.showTimeline"
+    "onCommand:agenttrace.showTimeline",
+    "onCommand:agenttrace.refresh"
   ],
   "main": "./src/extension.ts",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agenttrace.showTimeline",
+        "title": "AgentTrace: Show Timeline",
+        "category": "AgentTrace"
+      },
+      {
+        "command": "agenttrace.refresh",
+        "title": "AgentTrace: Refresh",
+        "category": "AgentTrace"
+      }
+    ],
+    "configuration": {
+      "title": "AgentTrace",
+      "properties": {
+        "agenttrace.dbPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the AgentTrace SQLite database (defaults to AGENTTRACE_DB env var or agenttrace.db)"
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
