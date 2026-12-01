@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "start": "node --experimental-strip-types src/server.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
@@ -12,6 +13,7 @@
     "@agenttrace/core": "*"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "typescript": "^5.6.0",
     "vite": "^5.4.0",
     "vitest": "^2.1.0"

@@ -146,7 +146,7 @@ export function parseJsonl(text: string, opts: { source?: string; runId?: string
   }
 
   const runEvent = events.find((e) => e.type === "run");
-  const runId = opts.runId ?? asStr(runEvent?.data.id) ?? uid("run");
+  const runId = opts.runId ?? (asStr(runEvent?.data.id) || uid("run"));
   const run: Run = {
     id: runId,
     name: opts.name ?? asStr(runEvent?.data.name) ?? "agent run",
@@ -239,8 +239,17 @@ export function parseJsonl(text: string, opts: { source?: string; runId?: string
         tokens_out: asNum(d.tokens_out),
         cost_usd: asNum(d.cost_usd ?? d.cost),
         latency_ms: d.latency_ms == null ? null : asNum(d.latency_ms),
-        metadata: asObj(d.metadata),
+        metadata: { ...asObj(d.metadata), ...(d.step_seq != null ? { step_seq: asNum(d.step_seq) } : {}) },
       });
+    }
+  }
+
+  // Resolve step_seq references (e.g. cost_entry with step_seq) to step ids
+  const stepBySeq = new Map(steps.map((s) => [s.seq, s.id]));
+  for (const ce of costEntries) {
+    if (!ce.step_id && typeof ce.metadata.step_seq === "number") {
+      const sid = stepBySeq.get(ce.metadata.step_seq);
+      if (sid) ce.step_id = sid;
     }
   }
 

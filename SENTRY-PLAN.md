@@ -33,7 +33,7 @@ VS Code extension: core logic lives in a framework-agnostic @agenttrace/core pac
 - [x] 4. Build the causal timeline builder (topological order, parent/child spans, file/test links) with unit tests
 - [x] 5. Add cost/token/latency rollup per run and per step with tests
 - [x] 6. Implement replay: re-run a step with modified input, store diff vs original, with tests
-- [ ] 7. Build the local web UI (run list, timeline, detail panel, replay view) on the core store
+- [x] 7. Build the local web UI (run list, timeline, detail panel, replay view) on the core store
 - [ ] 8. Add the CLI (agenttrace runs, agenttrace show <id>, agenttrace replay <step>) with tests
 - [ ] 9. Add a demo agent that writes a trace end-to-end and verify the timeline renders
 - [ ] 10. Write the VS Code extension skeleton (package.json, webview, command palette) calling @agenttrace/core
