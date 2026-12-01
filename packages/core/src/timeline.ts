@@ -1,6 +1,6 @@
-import type { DB } from "./store";
-import { getRun, listSteps, listSpans, listFileChanges, listTestResults, listCostEntries } from "./store";
-import type { Run, Step, Span, FileChange, TestResult, CostEntry } from "./types";
+import type { DB } from "./store.ts";
+import { getRun, listSteps, listSpans, listFileChanges, listTestResults, listCostEntries } from "./store.ts";
+import type { Run, Step, Span, FileChange, TestResult, CostEntry } from "./types.ts";
 
 export interface TimelineSpan extends Span {
   depth: number;

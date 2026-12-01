@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { openStore, listRuns, buildTimeline, rollupRun, listReplays, replayStep, getStep } from "@agenttrace/core";
-import { runDemo, demoSummary } from "./demo";
+import { runDemo, demoSummary } from "./demo.ts";
 import type { DB } from "@agenttrace/core";
 
 export interface CliIO {
@@ -121,7 +121,17 @@ export async function runCli(argv: string[], io: CliIO = defaultIO): Promise<num
   }
 }
 
-const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const isMain = (() => {
+  const argv1 = process.argv[1];
+  if (!argv1) return false;
+  try {
+    return import.meta.url === new URL(`file://${realpathSync(argv1)}`).href;
+  } catch {
+    return false;
+  }
+})();
 if (isMain) {
   runCli(process.argv).then((code) => process.exit(code)).catch((e) => { console.error(e); process.exit(1); });
 }

@@ -3,8 +3,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openStore, buildTimeline, rollupRun, listSteps } from "@agenttrace/core";
-import { runDemo, demoSummary, buildDemoTrace } from "../src/demo";
-import { runCli } from "../src/cli";
+import { runDemo, demoSummary, buildDemoTrace } from "../src/demo.ts";
+import { runCli } from "../src/cli.ts";
 
 let dir: string; let dbPath: string;
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), "agenttrace-demo-")); dbPath = join(dir, "t.db"); });

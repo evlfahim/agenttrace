@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openStore, insertRun, insertStep, insertCostEntry, insertFileChange, insertTestResult } from "@agenttrace/core";
-import { runCli } from "../src/cli";
+import { runCli } from "../src/cli.ts";
 
 let dir: string;
 let dbPath: string;

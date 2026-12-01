@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { openStore, importJsonl } from "@agenttrace/core";
-import { createServer } from "../src/server";
+import { createServer } from "../src/server.ts";
 import type { AddressInfo } from "node:net";
 
 const SAMPLE = `{"type":"run","name":"demo","source":"generic","status":"completed","started_at":"2026-12-01T00:00:00Z","ended_at":"2026-12-01T00:00:02Z"}

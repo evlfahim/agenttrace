@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { openStore, schemaVersion, SCHEMA_VERSION, insertRun, getRun, listRuns, insertStep, listSteps, insertSpan, listSpans, insertFileChange, listFileChanges, insertTestResult, listTestResults, insertCostEntry, listCostEntries } from "../src/index";
+import { openStore, schemaVersion, SCHEMA_VERSION, insertRun, getRun, listRuns, insertStep, listSteps, insertSpan, listSpans, insertFileChange, listFileChanges, insertTestResult, listTestResults, insertCostEntry, listCostEntries } from "../src/index.ts";
 
 describe("schema", () => {
   it("migrates a fresh database", () => {

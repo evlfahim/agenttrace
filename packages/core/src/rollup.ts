@@ -1,6 +1,6 @@
-import type { DB } from "./store";
-import { getRun, listSteps, listCostEntries } from "./store";
-import type { Run, Step, CostEntry } from "./types";
+import type { DB } from "./store.ts";
+import { getRun, listSteps, listCostEntries } from "./store.ts";
+import type { Run, Step, CostEntry } from "./types.ts";
 
 export interface Rollup {
   tokens_in: number;

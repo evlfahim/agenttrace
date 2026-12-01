@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatMs, formatCost, escapeHtml, summarizeDiff } from "../src/app";
+import { formatMs, formatCost, escapeHtml, summarizeDiff } from "../src/app.ts";
 
 describe("web view-model", () => {
   it("formats ms", () => {

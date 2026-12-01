@@ -3,8 +3,8 @@ import { mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { openStore, insertRun, insertStep, insertSpan, insertCostEntry } from "@agenttrace/core";
-import { activate, deactivate, getDbPath } from "./extension";
-import { listRunSummaries, getTimelineViewModel, renderWebviewHtml } from "./timeline-view";
+import { activate, deactivate, getDbPath } from "./extension.ts";
+import { listRunSummaries, getTimelineViewModel, renderWebviewHtml } from "./timeline-view.ts";
 
 let dir: string;
 let dbPath: string;

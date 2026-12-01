@@ -4,10 +4,10 @@ export function greet(): string {
   return "agenttrace core";
 }
 
-export * from "./types";
-export * from "./schema";
-export * from "./store";
-export * from "./parser";
-export * from "./timeline";
-export * from "./rollup";
-export * from "./replay";
+export * from "./types.ts";
+export * from "./schema.ts";
+export * from "./store.ts";
+export * from "./parser.ts";
+export * from "./timeline.ts";
+export * from "./rollup.ts";
+export * from "./replay.ts";

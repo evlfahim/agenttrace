@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
-import { MIGRATIONS, SCHEMA_VERSION } from "./schema";
-import type { Run, Step, Span, FileChange, TestResult, CostEntry } from "./types";
+import { MIGRATIONS, SCHEMA_VERSION } from "./schema.ts";
+import type { Run, Step, Span, FileChange, TestResult, CostEntry } from "./types.ts";
 
 export type DB = Database.Database;
 

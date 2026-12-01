@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { openStore, listRuns, listSteps, listSpans, listFileChanges, listTestResults, listCostEntries } from "../src/store";
-import { parseJsonl, importJsonl } from "../src/parser";
+import { openStore, listRuns, listSteps, listSpans, listFileChanges, listTestResults, listCostEntries } from "../src/store.ts";
+import { parseJsonl, importJsonl } from "../src/parser.ts";
 
 describe("parseJsonl", () => {
   it("parses generic JSONL events", () => {

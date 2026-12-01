@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { openStore, insertRun, insertStep, insertSpan, insertFileChange, insertTestResult, insertCostEntry, buildTimeline } from "../src";
-import type { DB } from "../src";
+import { openStore, insertRun, insertStep, insertSpan, insertFileChange, insertTestResult, insertCostEntry, buildTimeline } from "../src/index.ts";
+import type { DB } from "../src/index.ts";
 
 let db: DB;
 beforeEach(() => { db = openStore(":memory:"); });

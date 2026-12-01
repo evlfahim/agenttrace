@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { listRunSummaries, getTimelineViewModel, renderWebviewHtml } from "./timeline-view";
+import { listRunSummaries, getTimelineViewModel, renderWebviewHtml } from "./timeline-view.ts";
 
 const DB_PATH_KEY = "agenttrace.dbPath";
 

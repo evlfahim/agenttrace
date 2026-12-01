@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
-import type { DB } from "./store";
+import type { DB } from "./store.ts";
 import {
   insertRun, insertStep, insertSpan, insertFileChange, insertTestResult, insertCostEntry,
-} from "./store";
-import type { Run, Step, Span, FileChange, TestResult, CostEntry, SpanKind, FileChangeType, TestStatus, RunStatus, StepStatus } from "./types";
+} from "./store.ts";
+import type { Run, Step, Span, FileChange, TestResult, CostEntry, SpanKind, FileChangeType, TestStatus, RunStatus, StepStatus } from "./types.ts";
 
 export interface ParsedRun {
   run: Run;

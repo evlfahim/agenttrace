@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
-import type { DB } from "./store";
-import { getStep } from "./store";
-import type { Step } from "./types";
+import type { DB } from "./store.ts";
+import { getStep } from "./store.ts";
+import type { Step } from "./types.ts";
 
 export interface OutputDiff {
   added: string[];

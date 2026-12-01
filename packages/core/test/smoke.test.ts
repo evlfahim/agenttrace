@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { greet, CORE_VERSION } from "../src/index";
+import { greet, CORE_VERSION } from "../src/index.ts";
 
 describe("core smoke", () => {
   it("greets", () => {
