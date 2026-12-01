@@ -7,3 +7,4 @@ export function greet(): string {
 export * from "./types";
 export * from "./schema";
 export * from "./store";
+export * from "./parser";
