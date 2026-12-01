@@ -57,7 +57,7 @@ The VS Code extension is a thin shell over `@agenttrace/core` — all logic (SQL
 - registers commands (`AgentTrace: Show Timeline`, `AgentTrace: Refresh`),
 - renders the timeline in a webview via pure view-model helpers (`timeline-view.ts`).
 
-To ship the plugin: `npm run build --workspace @agenttrace/core`, then package `packages/vscode-ext` with `vsce package`. The same core powers the CLI and web UI, so the plugin is a packaging step, not a rewrite.
+To ship the plugin: `npm run build --workspace @agenttrace/core`, then `npm run package --workspace @agenttrace/vscode-ext` (runs `vscode:prepublish` → esbuild bundle → `vsce package --no-dependencies`). The extension bundles `@agenttrace/core` into `dist/extension.js` (CJS, `vscode` and `better-sqlite3` external); `main` points at `./dist/extension.js`. The same core powers the CLI and web UI, so the plugin is a packaging step, not a rewrite.
 
 ## Status
-Step 11: CI workflow (lint, typecheck, tests, build) and README run instructions + plugin-wrapping notes.
+Step 14: vscode-ext packaging fixed — `main` points at built `dist/extension.js`, esbuild bundle step runs before `vsce package` via `vscode:prepublish`.
