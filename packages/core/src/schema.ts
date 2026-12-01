@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -79,6 +79,26 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       CREATE INDEX IF NOT EXISTS idx_file_changes_run ON file_changes(run_id);
       CREATE INDEX IF NOT EXISTS idx_test_results_run ON test_results(run_id);
       CREATE INDEX IF NOT EXISTS idx_cost_entries_run ON cost_entries(run_id);
+    `,
+  },
+  {
+    version: 2,
+    sql: `
+      CREATE TABLE IF NOT EXISTS replays (
+        id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+        step_id TEXT NOT NULL REFERENCES steps(id) ON DELETE CASCADE,
+        original_input TEXT NOT NULL DEFAULT '{}',
+        modified_input TEXT NOT NULL DEFAULT '{}',
+        original_output TEXT NOT NULL DEFAULT '{}',
+        replayed_output TEXT NOT NULL DEFAULT '{}',
+        diff TEXT NOT NULL DEFAULT '{}',
+        status TEXT NOT NULL DEFAULT 'completed',
+        error TEXT,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_replays_step ON replays(step_id);
+      CREATE INDEX IF NOT EXISTS idx_replays_run ON replays(run_id);
     `,
   },
 ];
