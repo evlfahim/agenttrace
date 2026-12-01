@@ -9,3 +9,4 @@ export * from "./schema";
 export * from "./store";
 export * from "./parser";
 export * from "./timeline";
+export * from "./rollup";

@@ -31,7 +31,7 @@ VS Code extension: core logic lives in a framework-agnostic @agenttrace/core pac
 - [x] 2. Define the trace schema (runs, steps, spans, files, tests, costs) and SQLite migration in core
 - [x] 3. Implement the trace parser for generic JSONL and Claude Code/Codex-style logs into the store
 - [x] 4. Build the causal timeline builder (topological order, parent/child spans, file/test links) with unit tests
-- [ ] 5. Add cost/token/latency rollup per run and per step with tests
+- [x] 5. Add cost/token/latency rollup per run and per step with tests
 - [ ] 6. Implement replay: re-run a step with modified input, store diff vs original, with tests
 - [ ] 7. Build the local web UI (run list, timeline, detail panel, replay view) on the core store
 - [ ] 8. Add the CLI (agenttrace runs, agenttrace show <id>, agenttrace replay <step>) with tests
