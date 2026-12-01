@@ -27,7 +27,7 @@ TypeScript/Node (core library + CLI), SQLite (better-sqlite3), local web UI (Vit
 VS Code extension: core logic lives in a framework-agnostic @agenttrace/core package (SQLite store, trace parser, timeline builder, replay engine); the extension is a thin shell that calls core and renders the timeline in a webview — same core powers the web UI and CLI, so the plugin is a packaging step, not a rewrite
 
 ## Steps
-- [ ] 1. Set up pnpm/npm workspace (core, cli, web, vscode-ext) with TypeScript, vitest and a failing-then-passing smoke test
+- [x] 1. Set up pnpm/npm workspace (core, cli, web, vscode-ext) with TypeScript, vitest and a failing-then-passing smoke test
 - [ ] 2. Define the trace schema (runs, steps, spans, files, tests, costs) and SQLite migration in core
 - [ ] 3. Implement the trace parser for generic JSONL and Claude Code/Codex-style logs into the store
 - [ ] 4. Build the causal timeline builder (topological order, parent/child spans, file/test links) with unit tests

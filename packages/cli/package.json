@@ -1,0 +1,20 @@
+{
+  "name": "@agenttrace/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "agenttrace": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agenttrace/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

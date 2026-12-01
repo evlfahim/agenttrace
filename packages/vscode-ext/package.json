@@ -1,0 +1,30 @@
+{
+  "name": "agenttrace-vscode",
+  "version": "0.1.0",
+  "displayName": "AgentTrace",
+  "description": "Local-first replayable timeline for AI coding agent runs",
+  "publisher": "agenttrace",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:agenttrace.showTimeline"
+  ],
+  "main": "./src/extension.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agenttrace/core": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
